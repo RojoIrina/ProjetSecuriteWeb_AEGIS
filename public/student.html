@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>ÆGIS Academy | Mon Cursus</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body class="student-dashboard">
+    <div class="blur-background"></div>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand">🛡️ ÆGIS <span>STUDENT</span></div>
+            <nav class="nav-menu">
+                <button class="nav-link active">🎓 Mes Cours</button>
+                <button class="nav-link">🏆 Récompenses</button>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="theme-btn">Déconnexion 🚪</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <h1 id="welcome-msg">Chargement...</h1>
+                <p>Complétez tous vos modules pour déverrouiller votre signature RSA.</p>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="main-form-area">
+                    <div class="glass-container">
+                        <h3>📚 Cursus Académique</h3>
+                        <div id="course-list-student">
+                            </div>
+                    </div>
+                </div>
+
+                <div class="info-sidebar">
+                    <div id="cert-lock-zone" class="glass-container cert-preview-card locked">
+                        <div class="lock-overlay">
+                            <span class="lock-icon">🔒</span>
+                            <p id="progress-text">0/0 modules terminés</p>
+                        </div>
+                        
+                        <div id="certificate-template" class="cert-content" style="display:none">
+                            <div class="cert-border">
+                                <div class="cert-header">CERTIFICAT DE RÉUSSITE</div>
+                                <div class="cert-name" id="cert-user-name">Rojo Irina</div>
+                                <div class="cert-desc">A validé avec succès l'audit des systèmes d'information.</div>
+                                <div class="cert-footer">
+                                    <div class="cert-date" id="cert-date">--/--/2026</div>
+                                    <div class="cert-sig-box">
+                                        <small>Signature Numérique ÆGIS</small>
+                                        <div id="cert-signature-val" class="sig-hash">--PENDING--</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="btn-unlock-cert" class="btn-primary" style="display:none" onclick="generateFinalSignature()">
+                            ✨ Débloquer mon Certificat
+                        </button>
+                        <button id="btn-export-pdf" class="btn-primary success-btn" style="display:none" onclick="exportToPDF()">
+                            📥 Télécharger en PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>

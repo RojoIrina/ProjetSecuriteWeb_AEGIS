@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÆGIS Academy | Cyber-Certification</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="blur-background"></div>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="logo-icon">🛡️</span> ÆGIS <span>ACADEMY</span>
+            </div>
+            <nav class="nav-menu">
+                <button onclick="showSection('verify')" id="btn-verify" class="nav-link active">
+                    <span class="icon">🔍</span> Vérification
+                </button>
+                <div class="separator">Espaces Sécurisés</div>
+                <button onclick="showSection('login-student')" id="btn-student" class="nav-link">
+                    <span class="icon">🎓</span> Portail Étudiant
+                </button>
+                <button onclick="showSection('login-admin')" id="btn-admin" class="nav-link">
+                    <span class="icon">🔐</span> Administration
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="theme-btn">Midday / Midnight 🌓</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="verify" class="active">
+                <header class="page-header">
+                    <span class="badge">ÆGIS Network Status: Online</span>
+                    <h1>Vérification d'Authenticité</h1>
+                    <p>Contrôlez l'intégrité des diplômes via le protocole <span class="hash-type">SHA-512 & RSA-4096</span>.</p>
+                </header>
+
+                <div class="dashboard-grid">
+                    <div class="main-form-area">
+                        <div class="glass-container">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>👤 Identifiant Étudiant</label>
+                                    <input type="text" id="vUserId" placeholder="Ex: 7fa4ba14...">
+                                </div>
+                                <div class="input-group">
+                                    <label>✍️ Signature Numérique</label>
+                                    <input type="text" id="vSignature" placeholder="Coller la signature RSA...">
+                                </div>
+                            </div>
+
+                            <div class="drop-zone" id="dropZone">
+                                <input type="file" id="vFile" hidden>
+                                <div class="drop-content">
+                                    <span class="icon-file">📄</span>
+                                    <p>Glissez le certificat PDF ici ou <strong>cliquez</strong></p>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary" onclick="verifyDoc()">
+                                <span class="btn-icon">⚡</span> Lancer l'Audit de Sécurité
+                            </button>
+                            <div id="vStatus" class="audit-status"></div>
+                        </div>
+                    </div>
+
+                    <div class="info-sidebar">
+                        <div class="mini-card">
+                            <h4>📜 Preuve d'Intégrité</h4>
+                            <p>L'empreinte <strong>SHA-512</strong> garantit qu'aucune donnée (nom, note, date) n'a été altérée depuis l'émission.</p>
+                        </div>
+                        <div class="mini-card">
+                            <h4>🛡️ Validation d'Origine</h4>
+                            <p>La signature est vérifiée par <strong>cryptographie asymétrique</strong> contre la clé publique du centre.</p>
+                        </div>
+                        <div class="mini-card history">
+                            <h4>🕒 Derniers Audits</h4>
+                            <div id="recentAudits">
+                                <div class="audit-item">Certificat_Sec_Web.pdf <span class="tag-success">Valide</span></div>
+                                <div class="audit-item">Attestation_Rojo.pdf <span class="tag-success">Valide</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+<section id="login-student">
+    <header class="page-header">
+        <span class="badge">Accès Sécurisé</span>
+        <h1>Portail Étudiant</h1>
+        <p>Connectez-vous pour accéder à vos cours et signer votre certificat.</p>
+    </header>
+
+    <div class="auth-grid">
+        <div class="glass-container auth-card">
+            <div class="auth-icon">🎓</div>
+            <div class="input-group">
+                <label>Nom d'utilisateur</label>
+                <input type="text" id="student-user" placeholder="ex: rojo_irina">
+            </div>
+            <div class="input-group">
+                <label>Mot de passe</label>
+                <input type="password" id="student-pass" placeholder="••••••••">
+            </div>
+            <button class="btn-primary" onclick="processLogin('STUDENT')">
+                Se connecter au Portail
+            </button>
+            <p class="auth-footer">Mot de passe oublié ? Contactez l'administration.</p>
+        </div>
+        
+        <div class="info-sidebar">
+            <div class="mini-card highlight">
+                <h4>🔑 Pourquoi se connecter ?</h4>
+                <p>Votre espace vous permet de valider vos acquis en temps réel et de générer une empreinte <strong>RSA-4096</strong> unique pour votre diplôme.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="login-admin">
+    <header class="page-header">
+        <span class="badge" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">Accès Restreint</span>
+        <h1>Administration Systèmes</h1>
+        <p>Interface de gestion des identités et de la forge de certificats.</p>
+    </header>
+
+    <div class="auth-grid">
+        <div class="glass-container auth-card">
+            <div class="auth-icon">🔐</div>
+            <div class="input-group">
+                <label>Identifiant Administrateur</label>
+                <input type="text" id="admin-user" placeholder="admin_root">
+            </div>
+            <div class="input-group">
+                <label>Clé de sécurité (Password)</label>
+                <input type="password" id="admin-pass" placeholder="••••••••">
+            </div>
+            <button class="btn-primary admin-btn" onclick="processLogin('ADMIN')">
+                Déverrouiller la Console
+            </button>
+            <p class="auth-footer">Accès monitoré par adresse IP.</p>
+        </div>
+
+        <div class="info-sidebar">
+            <div class="mini-card">
+                <h4>🛡️ Sécurité Critique</h4>
+                <p>Cette zone permet la gestion de la <strong>Master Key</strong>. Toute action est enregistrée dans les logs d'audit immuables.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

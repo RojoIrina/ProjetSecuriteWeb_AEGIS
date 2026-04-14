@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>ÆGIS Academy | Dashboard Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="admin-dashboard">
+    <div class="blur-background"></div>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand">🛡️ ÆGIS <span>ADMIN</span></div>
+            <nav class="nav-menu">
+                <button class="nav-link active">📊 Vue Globale</button>
+                <button class="nav-link">👥 Étudiants</button>
+                <button class="nav-link">📚 Catalogue</button>
+                <button class="nav-link">📜 Certificats</button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="theme-btn">Midday / Midnight 🌓</button>
+                <button onclick="window.location.href='index.html'" class="theme-btn">Se déconnecter 🚪</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <span class="badge">Session: Root Administrator</span>
+                <h1>Console de Pilotage</h1>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="main-form-area">
+                    <div class="glass-container mb-30">
+                        <h3>➕ Nouvel Étudiant</h3>
+                        <div class="form-row">
+                            <input type="text" id="admStudentName" placeholder="Nom complet">
+                            <input type="text" id="admStudentUser" placeholder="Username">
+                        </div>
+                        <button class="btn-primary" onclick="adminAddUser()">Générer accès Étudiant</button>
+                    </div>
+
+                    <div class="glass-container">
+                        <h3>➕ Nouveau Cours</h3>
+                        <div class="input-group">
+                            <input type="text" id="admCourseTitle" placeholder="Titre du cours (ex: Sécurité Cloud)">
+                            <textarea id="admCourseDesc" placeholder="Description courte..."></textarea>
+                        </div>
+                        <button class="btn-primary" onclick="adminAddCourse()">Ajouter au cursus</button>
+                    </div>
+                </div>
+
+                <div class="info-sidebar">
+                    <div class="mini-card scrollable">
+                        <h4>👥 Étudiants & Statut</h4>
+                        <div id="admListUsers" class="data-list"></div>
+                    </div>
+                    <div class="mini-card scrollable">
+                        <h4>📚 Cours Actifs</h4>
+                        <div id="admListCourses" class="data-list"></div>
+                    </div>
+                    <div class="mini-card scrollable highlight">
+                        <h4>📜 Certificats Émis</h4>
+                        <div id="admListCerts" class="data-list"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
